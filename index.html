@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sir Doug Nicholls Round Club Names</title>
+  <style>
+    :root {
+      --pink: #ea86b7;
+      --light-pink: #f7dbe7;
+      --teal: #3bbdc0;
+      --light-teal: #c9edf0;
+      --blue: #3f56a8;
+      --light-blue: #d8d9ef;
+      --yellow: #e6c62a;
+      --light-yellow: #f3e6a6;
+      --ink: #223046;
+      --muted: #5d6780;
+      --white: #ffffff;
+      --success: #2f7d5a;
+      --danger: #b24747;
+      --shadow: 0 10px 28px rgba(34, 48, 70, 0.12);
+      --focus: 3px solid #111111;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(180deg, #f9fbfd 0%, #f4f6fb 100%);
+      color: var(--ink);
+      padding: 28px;
+      line-height: 1.6;
+    }
+
+    a {
+      color: var(--blue);
+      font-weight: 700;
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    .club-button:focus-visible,
+    .reveal-card:focus-visible,
+    .modal-close:focus-visible {
+      outline: var(--focus);
+      outline-offset: 3px;
+    }
+
+    .wrap {
+      max-width: 1320px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      background: var(--white);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      margin-bottom: 22px;
+      border: 1px solid rgba(63, 86, 168, 0.08);
+    }
+
+    .hero-top {
+      background: linear-gradient(90deg, var(--blue), var(--teal));
+      color: var(--white);
+      padding: 22px 24px;
+    }
+
+    .hero-top h1 {
+      margin: 0;
+      font-size: 1.9rem;
+      line-height: 1.2;
+    }
+
+    .hero-body {
+      padding: 22px 24px 24px;
+      background: var(--white);
+    }
+
+    .hero-body p {
+      margin: 0 0 12px;
+      font-size: 1rem;
+    }
+
+    .instructions {
+      background: var(--light-pink);
+      border-left: 8px solid var(--pink);
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin-top: 14px;
+    }
+
+    .resource-link {
+      margin-top: 14px;
+      background: var(--light-yellow);
+      border-left: 8px solid var(--yellow);
+      border-radius: 16px;
+      padding: 14px 18px;
+    }
+
+    .status-row {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: 14px;
+      align-items: center;
+      margin: 18px 0 24px;
+    }
+
+    .progress-card,
+    .score-card,
+    .controls-card {
+      background: var(--white);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      padding: 16px 18px;
+      border: 1px solid rgba(63, 86, 168, 0.08);
+    }
+
+    .progress-label {
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .progress-track {
+      height: 16px;
+      background: #edf1f8;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--teal), var(--blue));
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .score-card {
+      text-align: center;
+      min-width: 165px;
+      font-weight: 700;
+    }
+
+    .score-card span {
+      display: block;
+      font-size: 1.3rem;
+      margin-top: 4px;
+      color: var(--blue);
+    }
+
+    .controls-card {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    button {
+      border: none;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+      min-height: 44px;
+    }
+
+    button:hover { transform: translateY(-1px); }
+
+    .reset-btn { background: var(--yellow); color: #503f00; }
+    .reveal-btn { background: var(--teal); color: var(--white); }
+
+    .activity-grid {
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .club-bank,
+    .board {
+      background: var(--white);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      padding: 20px;
+      border: 1px solid rgba(63, 86, 168, 0.08);
+    }
+
+    .club-bank h2,
+    .board h2 {
+      margin: 0 0 14px;
+      font-size: 1.2rem;
+      color: var(--blue);
+    }
+
+    .club-bank p,
+    .board p { margin: 0 0 16px; }
+
+    .club-items {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      min-height: 300px;
+    }
+
+    .club-button {
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      background: var(--light-blue);
+      border: 2px solid transparent;
+      border-radius: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(34, 48, 70, 0.08);
+    }
+
+    .club-button:nth-child(3n+1) { background: var(--light-pink); }
+    .club-button:nth-child(3n+2) { background: var(--light-teal); }
+    .club-button:nth-child(3n+3) { background: var(--light-yellow); }
+
+    .club-button.active {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 4px rgba(63, 86, 168, 0.12);
+    }
+
+    .club-button.matched,
+    .club-button.hidden-during-attempt {
+      display: none;
+    }
+
+    .reveal-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .reveal-card {
+      border: 2px solid #d8deed;
+      border-radius: 18px;
+      padding: 14px;
+      min-height: 195px;
+      background: #fbfcff;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
+    }
+
+    .reveal-card:hover {
+      transform: translateY(-1px);
+      border-color: var(--teal);
+    }
+
+    .reveal-card.correct {
+      border-color: var(--success);
+      background: #f2fbf5;
+    }
+
+    .reveal-card.incorrect {
+      border-color: var(--danger);
+      background: #fff5f5;
+    }
+
+    .reveal-card.revealed {
+      border-color: var(--success);
+      background: #f2fbf5;
+    }
+
+    .card-title {
+      font-weight: 700;
+      color: var(--blue);
+      margin-bottom: 8px;
+      font-size: 1.02rem;
+    }
+
+    .card-helper {
+      font-size: 0.93rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .card-answer {
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+      background: #eef2f8;
+      padding: 10px;
+      text-align: center;
+      font-weight: 700;
+      color: #67738a;
+    }
+
+    .card-answer.filled {
+      background: var(--light-yellow);
+      color: #4e4300;
+    }
+
+    .card-learning {
+      margin-top: 12px;
+      font-size: 0.92rem;
+      color: var(--ink);
+      display: none;
+      background: rgba(59, 189, 192, 0.12);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .card-learning.visible {
+      display: block;
+    }
+
+    .feedback {
+      margin-top: 24px;
+      background: var(--white);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      padding: 18px 20px;
+      border: 1px solid rgba(63, 86, 168, 0.08);
+      min-height: 72px;
+    }
+
+    .feedback strong { color: var(--blue); }
+    .note { margin-top: 10px; font-size: 0.92rem; color: var(--muted); }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(24, 34, 54, 0.7);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      z-index: 999;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      width: min(900px, 100%);
+      max-height: 90vh;
+      overflow: auto;
+      background: var(--white);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      padding: 22px;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: start;
+      margin-bottom: 16px;
+    }
+
+    .modal-header h2 {
+      margin: 0;
+      color: var(--blue);
+      line-height: 1.25;
+    }
+
+    .modal-close {
+      background: var(--blue);
+      color: var(--white);
+      flex-shrink: 0;
+    }
+
+    .story-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(240px, 1fr));
+      gap: 14px;
+    }
+
+    .story-card {
+      border-radius: 16px;
+      padding: 14px;
+      background: #f7f9fe;
+      border: 1px solid rgba(63, 86, 168, 0.12);
+    }
+
+    .story-card:nth-child(3n+1) { background: var(--light-pink); }
+    .story-card:nth-child(3n+2) { background: var(--light-teal); }
+    .story-card:nth-child(3n+3) { background: var(--light-yellow); }
+
+    .story-card h3 {
+      margin: 0 0 8px;
+      color: var(--blue);
+      font-size: 1rem;
+      line-height: 1.3;
+    }
+
+    .story-card p { margin: 0; font-size: 0.95rem; }
+
+    @media (max-width: 1120px) {
+      .reveal-grid { grid-template-columns: repeat(2, minmax(220px, 1fr)); }
+    }
+
+    @media (max-width: 980px) {
+      .activity-grid { grid-template-columns: 1fr; }
+      .status-row { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 700px) {
+      .reveal-grid,
+      .story-grid { grid-template-columns: 1fr; }
+      body { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero" aria-labelledby="activityHeading">
+      <div class="hero-top">
+        <h1 id="activityHeading">Sir Doug Nicholls Round Club Names Activity</h1>
+      </div>
+      <div class="hero-body">
+        <p>During Sir Doug Nicholls Round, AFL clubs use the language names of the Traditional Owners of the Country on which they are based. This recognises First Nations language, culture and community and highlights how Country remains connected to the game today.</p>
+        <div class="instructions">
+          <strong>Instructions:</strong> Select a club from the left, then select the matching card on the right. If the match is correct, the club will lock in place and a short explanation will appear. If it is incorrect, the card will briefly show that it is wrong and the club will stay available so you can try again.
+        </div>
+        <div class="resource-link">
+          <strong>Reference:</strong> You can explore the AFL club names and logos page here:
+          <a href="https://www.afl.com.au/sir-doug-nicholls-round/club-names-logos" target="_blank" rel="noopener noreferrer">AFL Sir Doug Nicholls Round club names and logos</a>.
+        </div>
+      </div>
+    </section>
+
+    <div class="status-row">
+      <div class="progress-card" aria-live="polite">
+        <div class="progress-label">Progress</div>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-bar" id="progressBar"></div>
+        </div>
+        <div class="note" id="progressText">0 of 9 clubs matched</div>
+      </div>
+
+      <div class="score-card" aria-live="polite">
+        Score
+        <span id="scoreText">0 / 9</span>
+      </div>
+
+      <div class="controls-card">
+        <button class="reveal-btn" id="revealBtn" type="button">Reveal All</button>
+        <button class="reset-btn" id="resetBtn" type="button">Reset</button>
+      </div>
+    </div>
+
+    <div class="activity-grid">
+      <section class="club-bank" aria-labelledby="clubHeading">
+        <h2 id="clubHeading">Select a club</h2>
+        <p>Choose a club, then select the matching card to reveal the name used during Sir Doug Nicholls Round.</p>
+        <div class="club-items" id="clubBank" role="listbox" aria-label="AFL clubs"></div>
+      </section>
+
+      <section class="board" aria-labelledby="boardHeading">
+        <h2 id="boardHeading">Sir Doug Nicholls Round names</h2>
+        <p>Choose the matching card to connect each club with the correct name.</p>
+        <div class="reveal-grid" id="revealGrid"></div>
+      </section>
+    </div>
+
+    <section class="feedback" id="feedbackBox" aria-live="polite">
+      <strong>Ready to begin?</strong> Select a club and then choose the matching card to reveal the name.
+    </section>
+
+    <div class="modal-backdrop" id="storyModalBackdrop" aria-hidden="true">
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="storyModalTitle" tabindex="-1" id="storyModal">
+        <div class="modal-header">
+          <div>
+            <h2 id="storyModalTitle">Stories behind the club names</h2>
+            <p>These short notes add a small cultural learning moment after you reveal the names.</p>
+          </div>
+          <button type="button" class="modal-close" id="closeStoryModal">Close</button>
+        </div>
+        <div class="story-grid" id="storyGrid"></div>
+        <p class="note">Explore the full club names and logos page using the AFL link above for more detail and audio resources.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const data = [
+      { club: 'Adelaide Crows', name: 'Kuwarna' },
+      { club: 'Brisbane Lions', name: 'Meanjin' },
+      { club: 'Essendon', name: 'Ngarra' },
+      { club: 'Fremantle', name: 'Walyalup' },
+      { club: 'Gold Coast Suns', name: 'Yugambeh' },
+      { club: 'Melbourne', name: 'Naarm' },
+      { club: 'Port Adelaide', name: 'Yartapuulti' },
+      { club: 'St Kilda', name: 'Euro Yroke' },
+      { club: 'West Coast Eagles', name: 'Waalitj Marawar' }
+    ];
+
+    const storyNotes = {
+      'Naarm': 'Naarm, the Aboriginal name for Melbourne, comes from Woi Wurrung, the language spoken by the Traditional Owners of the city and its surrounds.',
+      'Walyalup': 'Walyalup is the Noongar name for the Fremantle region. The logo has been designed by Aboriginal man Roger Hayden, a past Fremantle player, life member and Next Generation Academy Coach and Indigenous & Multicultural Liaison Officer at Fremantle FC.',
+      'Yartapuulti': 'Coming from the Kaurna language for “We are Port Adelaide”, Ngadlu Yartapuulti is the direct translation. Working with First Nations design agency Ochre Dawn, the logo has been redesigned by a Kaurna artist.',
+      'Euro Yroke': 'Euro Yroke is the Boon Wurrung translation of St Kilda and was translated by senior elder Narweet Dr Caroline Briggs, in consultation with Boon Wurrung elder and language specialist Aunty Fay Muir.',
+      'Kuwarna': 'Kuwarna is the Kaurna translation for crows and the club received language approvals from the Kaurna Warra Karrpanthi Language Corporation for its use.',
+      'Waalitj Marawar': 'Meaning Eagles of the West in Noongar language, the club worked with their Elders in residence and RAP Committee to formulate the name. A logo change is expected in the future.',
+      'Meanjin': 'During Sir Doug Nicholls Round the Brisbane Lions use the name Meanjin, recognising the Traditional Owners of the Brisbane region.',
+      'Ngarra': 'During Sir Doug Nicholls Round Essendon uses the name Ngarra as part of recognising First Nations language and Country.',
+      'Yugambeh': 'During Sir Doug Nicholls Round the Gold Coast Suns use the name Yugambeh, recognising the Yugambeh language of the region.'
+    };
+
+    const clubBank = document.getElementById('clubBank');
+    const revealGrid = document.getElementById('revealGrid');
+    const progressBar = document.getElementById('progressBar');
+    const progressText = document.getElementById('progressText');
+    const scoreText = document.getElementById('scoreText');
+    const feedbackBox = document.getElementById('feedbackBox');
+    const resetBtn = document.getElementById('resetBtn');
+    const revealBtn = document.getElementById('revealBtn');
+    const storyModalBackdrop = document.getElementById('storyModalBackdrop');
+    const storyModal = document.getElementById('storyModal');
+    const storyGrid = document.getElementById('storyGrid');
+    const closeStoryModal = document.getElementById('closeStoryModal');
+
+    let selectedClubId = null;
+    let score = 0;
+    let lastFocusedElement = null;
+
+    function shuffle(arr) {
+      return [...arr].sort(() => Math.random() - 0.5);
+    }
+
+    function createClubButton(item, index) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'club-button';
+      button.id = `club-${index}`;
+      button.textContent = item.club;
+      button.dataset.club = item.club;
+      button.dataset.answer = item.name;
+      button.dataset.matched = 'false';
+      button.setAttribute('role', 'option');
+      button.setAttribute('aria-selected', 'false');
+      button.addEventListener('click', () => selectClub(button.id));
+      return button;
+    }
+
+    function createRevealCard(item, index) {
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'reveal-card';
+      card.dataset.answer = item.name;
+      card.dataset.index = index;
+      card.dataset.matched = 'false';
+      card.setAttribute('aria-label', `Match a club with ${item.name}`);
+      card.innerHTML = `
+        <div class="card-title">${item.name}</div>
+        <div class="card-helper">Select this card after choosing a club.</div>
+        <div class="card-answer">Select a club first</div>
+        <div class="card-learning" aria-live="polite"></div>
+      `;
+      card.addEventListener('click', () => handleCardClick(card));
+      return card;
+    }
+
+    function clearSelectedClub() {
+      const buttons = [...clubBank.querySelectorAll('.club-button')];
+      buttons.forEach(btn => {
+        btn.classList.remove('active');
+        btn.setAttribute('aria-selected', 'false');
+      });
+      selectedClubId = null;
+    }
+
+    function selectClub(id) {
+      clearSelectedClub();
+      const active = document.getElementById(id);
+      if (!active || active.dataset.matched === 'true') return;
+      active.classList.add('active');
+      active.setAttribute('aria-selected', 'true');
+      selectedClubId = id;
+      feedbackBox.innerHTML = `<strong>Club selected:</strong> ${active.dataset.club}. Now choose the matching name card.`;
+    }
+
+    function updateProgress() {
+      const total = data.length;
+      const pct = (score / total) * 100;
+      progressBar.style.width = `${pct}%`;
+      progressText.textContent = `${score} of ${total} clubs matched`;
+      scoreText.textContent = `${score} / ${total}`;
+    }
+
+    function setCardCorrect(card, club) {
+      const answerBox = card.querySelector('.card-answer');
+      const learningBox = card.querySelector('.card-learning');
+      answerBox.textContent = club.dataset.club;
+      answerBox.classList.add('filled');
+      learningBox.textContent = storyNotes[card.dataset.answer] || `${club.dataset.club} changes its name to ${card.dataset.answer} during Sir Doug Nicholls Round.`;
+      learningBox.classList.add('visible');
+      card.classList.add('correct');
+      card.classList.remove('incorrect');
+      card.dataset.matched = 'true';
+      club.classList.add('matched');
+      club.dataset.matched = 'true';
+      club.disabled = true;
+      score += 1;
+      updateProgress();
+      feedbackBox.innerHTML = `<strong>Correct.</strong> ${club.dataset.club} becomes ${card.dataset.answer} during Sir Doug Nicholls Round.`;
+    }
+
+    function flashCardIncorrect(card, club) {
+      card.classList.add('incorrect');
+      feedbackBox.innerHTML = `<strong>Not quite.</strong> ${club.dataset.club} does not match ${card.dataset.answer}. Try another card.`;
+      setTimeout(() => {
+        card.classList.remove('incorrect');
+      }, 900);
+    }
+
+    function handleCardClick(card) {
+      if (card.dataset.matched === 'true') return;
+      if (!selectedClubId) {
+        feedbackBox.innerHTML = '<strong>Select a club first.</strong> Choose a club from the list before selecting a name card.';
+        return;
+      }
+
+      const club = document.getElementById(selectedClubId);
+      if (!club) return;
+
+      if (club.dataset.answer === card.dataset.answer) {
+        setCardCorrect(card, club);
+        clearSelectedClub();
+        if (score === data.length) {
+          feedbackBox.innerHTML = '<strong>Great work.</strong> You matched all 9 clubs. Select <strong>Reveal All</strong> if you would like to open the story panel and review the names together.';
+        }
+      } else {
+        flashCardIncorrect(card, club);
+      }
+    }
+
+    function buildStoryGrid() {
+      storyGrid.innerHTML = '';
+      data.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'story-card';
+        card.innerHTML = `
+          <h3>${item.club} — ${item.name}</h3>
+          <p>${storyNotes[item.name] || `During Sir Doug Nicholls Round ${item.club} uses the name ${item.name}.`}</p>
+        `;
+        storyGrid.appendChild(card);
+      });
+    }
+
+    function openStoryModal() {
+      lastFocusedElement = document.activeElement;
+      storyModalBackdrop.classList.add('open');
+      storyModalBackdrop.setAttribute('aria-hidden', 'false');
+      storyModal.focus();
+    }
+
+    function closeModal() {
+      storyModalBackdrop.classList.remove('open');
+      storyModalBackdrop.setAttribute('aria-hidden', 'true');
+      if (lastFocusedElement) lastFocusedElement.focus();
+    }
+
+    function revealAll() {
+      clearSelectedClub();
+      const cards = [...revealGrid.querySelectorAll('.reveal-card')];
+      const buttons = [...clubBank.querySelectorAll('.club-button')];
+      cards.forEach(card => {
+        const item = data.find(d => d.name === card.dataset.answer);
+        const answerBox = card.querySelector('.card-answer');
+        const learningBox = card.querySelector('.card-learning');
+        answerBox.textContent = item.club;
+        answerBox.classList.add('filled');
+        learningBox.textContent = storyNotes[item.name] || `${item.club} changes its name to ${item.name} during Sir Doug Nicholls Round.`;
+        learningBox.classList.add('visible');
+        card.classList.remove('incorrect');
+        card.classList.add('revealed');
+        card.dataset.matched = 'true';
+      });
+      buttons.forEach(btn => {
+        btn.disabled = true;
+        btn.classList.remove('active');
+        btn.classList.add('matched');
+        btn.dataset.matched = 'true';
+      });
+      score = data.length;
+      updateProgress();
+      feedbackBox.innerHTML = '<strong>All answers revealed.</strong> A story panel will now open with a little more context behind the names.';
+      buildStoryGrid();
+      openStoryModal();
+    }
+
+    function init() {
+      clubBank.innerHTML = '';
+      revealGrid.innerHTML = '';
+      clearSelectedClub();
+      score = 0;
+      feedbackBox.innerHTML = '<strong>Ready to begin.</strong> Select a club and then choose the matching card to reveal the name.';
+
+      shuffle(data).forEach((item, index) => {
+        clubBank.appendChild(createClubButton(item, index));
+      });
+
+      shuffle(data).forEach((item, index) => {
+        revealGrid.appendChild(createRevealCard(item, index));
+      });
+
+      buildStoryGrid();
+      updateProgress();
+    }
+
+    revealBtn.addEventListener('click', revealAll);
+    resetBtn.addEventListener('click', init);
+    closeStoryModal.addEventListener('click', closeModal);
+    storyModalBackdrop.addEventListener('click', (e) => {
+      if (e.target === storyModalBackdrop) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && storyModalBackdrop.classList.contains('open')) closeModal();
+    });
+
+    init();
+  </script>
+</body>
+</html>
